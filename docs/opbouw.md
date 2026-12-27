@@ -7,7 +7,8 @@
 | `Render/` | Tekenwerk met SwiftUI `Canvas`. Alleen het app-icoon is een plaatje, en ook dat komt uit deze code. |
 | `UI/` | Straat, schap en knoppen. |
 | `App/` | `ShowRunner` koppelt simulatie, geluid, trillingen en scherm. |
-| `Tools/` | `preview.sh` tekent op de Mac het icoon, voorbeeldbeelden en een geluidsfragment. |
+| `Tools/` | `preview.sh` tekent op de Mac het icoon, voorbeeldbeelden, de deelafbeelding en een geluidsfragment. |
+| `web/` | De webversie, zie [web.md](web.md). |
 
 ## Van tik tot gil
 

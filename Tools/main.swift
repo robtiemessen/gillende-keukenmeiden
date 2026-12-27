@@ -27,6 +27,16 @@ MainActor.assumeIsolated {
     go(10); snap("4-boa"); s.sweep(); go(1.2); snap("5-vegen")
     s.toggleMidnight(); go(7); snap("6-aftellen"); go(6); snap("7-feest")
 
+    // Afbeelding bij gedeelde links van de webversie (web/beeld/delen.png).
+    let d = Show(seed: 11); d.width = 1200 / (630 / 640.0)
+    d.light(.koor, x: 640, y: 300); d.light(.klapper, x: 600, y: 600); d.light(.meid, x: 900, y: 250); d.light(.bep, x: 420, y: 330)
+    for _ in 0..<115 { d.step(1 / 60) }
+    png(CGSize(width: 1200, height: 630), "\(out)/delen.png") { c in
+        var c = c; c.scaleBy(x: 630.0 / 640, y: 630.0 / 640)
+        StreetArt.draw(c, w: d.width); SceneArt.draw(c, d)
+        for (x, col) in [(4.0, Verf.inkt), (0, Verf.geel)] { c.draw(Text("Gillende Keukenmeiden").font(Verf.kop(92)).foregroundColor(col), at: CGPoint(x: 540 + x, y: 78 + x * 1.5)) }
+    }
+
     var mix = [Float]()
     for (p, d) in [(1.0, 1.25), (1.04, 1.35), (0.97, 3.5), (0.54, 2.6)] {
         mix += Synth.scream(seconds: d, pitch: p, seed: 4, stem: p < 0.7 ? 1 : 0) + (p < 0.7 ? Synth.bang(big: true) : Synth.bang(big: false).map { $0 * 0.4 }) + [Float](repeating: 0, count: 15000)

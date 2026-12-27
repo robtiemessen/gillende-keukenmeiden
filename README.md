@@ -2,7 +2,7 @@
 
 # Gillende Keukenmeiden
 
-Oudejaarsavond in een Nederlandse straat, waar de gillende keukenmeid nog wél mag. Een app vol nostalgie voor iPhone en iPad, gemaakt voor de eerste jaarwisseling met een landelijk vuurwerkverbod.
+Oudejaarsavond in een Nederlandse straat, waar de gillende keukenmeid nog wél mag. Een app vol nostalgie voor iPhone en iPad, met een webversie voor Android en alle andere apparaten. Gemaakt voor de eerste jaarwisseling met een landelijk vuurwerkverbod.
 
 <p>
 <img src="docs/beeld/gillen.png" width="250" alt="Keukenmeiden vliegen gillend door de straat">
@@ -10,7 +10,11 @@ Oudejaarsavond in een Nederlandse straat, waar de gillende keukenmeid nog wél m
 <img src="docs/beeld/feest.png" width="250" alt="Feest om middernacht">
 </p>
 
-## Starten
+## Webversie
+
+Speel in de browser: **<https://gillende-keukenmeiden.pages.dev>**. Meer over bouwen en publiceren staat in [docs/web.md](docs/web.md).
+
+## De iOS-app starten
 
 Nodig: een Mac met Xcode, en iOS 17 of nieuwer op het toestel of de simulator. Er zijn geen externe pakketten.
 
@@ -41,6 +45,7 @@ Voor een eigen iPhone maak je naast het project een bestand `Lokaal.xcconfig` me
 ## Documentatie
 
 - [Opbouw van de code](docs/opbouw.md): hoe alles samenhangt, en hoe je vuurwerk of teksten toevoegt.
+- [De webversie](docs/web.md): lokaal draaien, testen en publiceren naar Cloudflare Pages.
 - [Het geluid](docs/geluid.md): hoe de gil is nagemeten en wordt berekend.
 
 ## Tests

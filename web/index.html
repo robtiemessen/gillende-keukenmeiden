@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gillende Keukenmeiden</title>
+<meta name="description" content="Oudejaarsavond in een Nederlandse straat, waar de gillende keukenmeid nog wél mag. Tik, houd vast en laat ze gillen.">
+<meta property="og:title" content="Gillende Keukenmeiden">
+<meta property="og:description" content="Vuurwerk is verboden. Dit niet. Laat ze gillen!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gillende-keukenmeiden.pages.dev/">
+<meta property="og:image" content="https://gillende-keukenmeiden.pages.dev/beeld/delen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2438">
+<link rel="icon" href="beeld/icoon-192.png">
+<link rel="apple-touch-icon" href="beeld/icoon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<main>
+  <canvas id="straat" tabindex="0" role="button" aria-label="Straat op oudejaarsavond. Steek het gekozen vuurwerk af."></canvas>
+  <header>
+    <div><h1>Gillende<br>Keukenmeiden</h1><p id="klok"></p></div>
+    <button type="button" id="geluid" aria-pressed="true" aria-label="Geluid uitzetten">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="aan" d="M15 9q2 3 0 6M18 6.5q4 5.5 0 11"/><path class="uit" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+    </button>
+  </header>
+  <p id="hint">Tik op straat of in de lucht.<br>Vasthouden geeft een langere gil.</p>
+</main>
+<footer>
+  <div id="schap" role="group" aria-label="Vuurwerk kiezen"></div>
+  <div class="rij">
+    <p>Afgestoken: <span id="teller">0</span><br>Vingers: nog 10</p>
+    <button type="button" id="vegen">Vegen</button>
+    <button type="button" id="twaalf">12 uur!</button>
+  </div>
+</footer>
+<noscript>Zonder JavaScript blijven de keukenmeiden stil.</noscript>
+<script type="module" src="js/main.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: Webversie
+
+# Test web/ en publiceert het naar Cloudflare Pages: https://gillende-keukenmeiden.pages.dev
+# Nodig: de secrets CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID. Zonder die twee wordt er niets gepubliceerd.
+
+on:
+  push:
+    branches: [main]
+    paths: [web/**, web-tests/**, .github/workflows/deploy.yml]
+  workflow_dispatch:
+
+concurrency: deploy
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test
+        run: npm test
+        working-directory: web-tests
+      - name: Publiceer
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: false
+          PROJECT: gillende-keukenmeiden
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Niet gepubliceerd: de Cloudflare-secrets ontbreken. Zie de README."
+            exit 0
+          fi
+          # Maakt het project de eerste keer aan; daarna bestaat het al.
+          npx --yes wrangler@4.177.0 pages project create "$PROJECT" --production-branch main || echo "Project bestaat al, of aanmaken mislukte; de publicatie hieronder beslist."
+          npx --yes wrangler@4.177.0 pages deploy web --project-name "$PROJECT" --branch main --commit-dirty=true
