@@ -275,7 +275,7 @@ final class Show {
         if chatIn <= 0, noise > 0.25, bubble == nil, countdown == nil {
             chatIn = rnd(4...8)
             if rnd(0...1) < 0.5 {
-                say(["Kan dat gegil wat zachter?!", "Ik heb nét de oliebollen in het vet!", "Denk om m'n vitrage!", "Dat is vást die van Jansen weer."].randomElement(using: &rng)!, .buurvrouw)
+                say(["Kan dat gegil wat zachter?!", "Ik heb nét de oliebollen in het vet!", "Denk om m'n vitrage!", "Dat is zeker die van Tiemessen weer."].randomElement(using: &rng)!, .buurvrouw)
             } else {
                 say(["Vroeger gilden ze harder.", "Nog ééntje dan!", "Niet in m'n brievenbus, hè!", "Dat was pas vuurwerk."].randomElement(using: &rng)!, .buurman)
             }
