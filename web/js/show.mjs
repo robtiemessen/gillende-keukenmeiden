@@ -238,7 +238,7 @@ export class Show {
     this.chatIn -= dt;
     if (this.chatIn <= 0 && this.noise > 0.25 && !this.bubble && this.countdown === null) {
       this.chatIn = this.rnd(4, 8);
-      if (this.rng() < 0.5) this.say(this.kies(['Kan dat gegil wat zachter?!', 'Ik heb nét de oliebollen in het vet!', "Denk om m'n vitrage!", 'Dat is zeker die van Tiemessen weer.']), 'buurvrouw');
+      if (this.rng() < 0.5) this.say(this.kies(['Kan dat gegil wat zachter?!', 'Ik heb nét de oliebollen in het vet!', "Denk om m'n vitrage!", 'Dat is zeker die Tiemessen weer.']), 'buurvrouw');
       else this.say(this.kies(['Vroeger gilden ze harder.', 'Nog ééntje dan!', "Niet in m'n brievenbus, hè!", 'Dat was pas vuurwerk.']), 'buurman');
     }
     if (this.boa !== null) {
